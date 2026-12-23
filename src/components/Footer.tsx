@@ -1,17 +1,14 @@
 import Link from "next/link";
-import { sponsors } from "@/lib/sponsors";
-
 const footerLinks = [
-  { href: "/results", label: "FEEDBACK & CERTIFICATES" },
-  { href: "/prizes", label: "PRIZES" },
+  { href: "/hackathons/", label: "HACKATHONS" },
+  { href: "/about/", label: "ABOUT" },
   { href: "/code-of-conduct", label: "CODE_OF_CONDUCT" },
   { href: "/faq", label: "FAQ" },
 ];
 
 const externalLinks = [
   { href: "https://discord.gg/rS2nmaqpzG", label: "DISCORD" },
-  { href: "https://neighborhood-hacks-2026.devpost.com/", label: "DEVPOST" },
-  { href: "#", label: "INSTAGRAM" },
+  { href: "https://neighborhood-hacks-2026.devpost.com/", label: "2026 DEVPOST" },
 ];
 
 export default function Footer() {

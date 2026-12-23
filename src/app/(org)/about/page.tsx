@@ -1,7 +1,7 @@
 import { createPageMetadata } from "@/lib/seo";
 
 export const metadata = createPageMetadata({
-  title: "About Neighborhood Hacks 2026 | Our Mission",
+  title: "About Neighborhood Hacks | Our Mission",
   description:
     "Discover why Neighborhood Hacks helps high school students worldwide turn real community problems into useful technology during a free virtual hackathon.",
   path: "/about",

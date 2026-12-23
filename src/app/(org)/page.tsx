@@ -1,10 +1,8 @@
 import Link from "next/link";
 import StructuredData from "@/components/StructuredData";
-import JudgesStripe from "@/components/JudgesStripe";
-import SponsorsStripe from "@/components/SponsorsStripe";
 import { createPageMetadata, HOME_DESCRIPTION, HOME_TITLE } from "@/lib/seo";
 import { websiteStructuredData } from "@/lib/structured-data";
-import { TOTAL_PRIZE_VALUE } from "@/lib/sponsors";
+import { getCurrentHackathon, getPastHackathons } from "@/lib/hackathons";
 
 export const metadata = createPageMetadata({
   title: HOME_TITLE,
@@ -13,52 +11,38 @@ export const metadata = createPageMetadata({
 });
 
 export default function Home() {
+  const current = getCurrentHackathon();
+  const past = getPastHackathons();
+
   return (
     <>
       <StructuredData data={websiteStructuredData} />
-      {/* Hero Section */}
-      <section className="min-h-screen flex items-center relative px-4 sm:px-8 pt-20 pb-16">
-        {/* Handwritten annotation — top right */}
-        <div className="absolute top-24 right-8 md:right-16 font-hand text-accent text-lg tilt-right">
-          ← this is it
-        </div>
-
-        {/* Main content — asymmetric, offset left */}
+      <section className="min-h-[82vh] flex items-center relative px-4 sm:px-8 pt-20 pb-16">
         <div className="w-full min-w-0 max-w-5xl ml-0 md:ml-12 lg:ml-24 xl:ml-40 relative">
-          {/* Issue number label */}
           <div className="font-mono text-[11px] uppercase tracking-[0.2em] text-gray mb-6 font-semibold">
-            2026 — GLOBAL VIRTUAL EVENT
+              STUDENT-LED HACKATHONS
           </div>
-
-          {/* Main title — large, brutalist */}
           <h1 className="font-display text-[clamp(2.4rem,11vw,10rem)] font-bold text-off-white leading-[0.85] mb-8">
             NEIGHBORHOOD
             <br />
             <span className="text-accent">HACKS</span>
           </h1>
-
-          {/* Subtitle — handwritten */}
           <p className="font-hand text-3xl md:text-4xl text-dim mb-8 tilt-left">
             Build locally, share globally
           </p>
-
-          {/* Body — monospace */}
           <p className="font-mono text-sm sm:text-base text-gray leading-relaxed max-w-xl mb-12 font-semibold">
-            A global hackathon for high schoolers. Over seven days, students from
-            every continent design and build solutions to challenges in their
-            own communities. There are no skill requirements, and anyone in
-            high school is welcome to join. This competition runs from October
-            16–23, 2026.
+              We organize student hackathons where young builders identify real problems,
+              work with their communities, and ship useful technology.
           </p>
-
-          {/* CTAs — rough-bordered buttons */}
           <div className="flex flex-col sm:flex-row gap-4 mb-16">
-            <Link
-              href="https://neighborhood-hacks-2026.devpost.com/"
-              className="rough-border-accent bg-accent text-near-black font-mono text-sm uppercase tracking-[0.15em] px-8 py-4 hover:bg-off-white transition-colors text-center font-semibold"
-            >
-              REGISTER NOW →
-            </Link>
+              {current && (
+                <Link
+                  href={`/hackathons/${current.slug}/`}
+                  className="rough-border-accent bg-accent text-near-black font-mono text-sm uppercase tracking-[0.15em] px-8 py-4 hover:bg-off-white transition-colors text-center font-semibold"
+                >
+                  CURRENT HACKATHON →
+                </Link>
+              )}
             <a
               href="https://discord.gg/rS2nmaqpzG"
               target="_blank"
@@ -68,32 +52,23 @@ export default function Home() {
               JOIN DISCORD ↗
             </a>
           </div>
-
-          {/* Stat line — editorial metadata */}
-          <div className="flex flex-wrap gap-x-6 gap-y-2 font-mono text-[11px] uppercase tracking-[0.15em] text-dim font-semibold">
-            <span>WORLDWIDE</span>
-            <span className="hidden sm:inline text-grid">|</span>
-            <span>200–1K PARTICIPANTS</span>
-            <span className="hidden sm:inline text-grid">|</span>
-            <span>VIRTUAL</span>
-            <span className="hidden sm:inline text-grid">|</span>
-            <span>7 DAYS</span>
-            <span className="hidden sm:inline text-grid">|</span>
-            <span>TEAMS OF 1-5</span>
-            <span className="hidden sm:inline text-grid">|</span>
-            <span className="text-accent">[${TOTAL_PRIZE_VALUE.toLocaleString("en-US")}+] IN PRIZES</span>
-          </div>
-
         </div>
-
-
       </section>
-
-      {/* Sponsors — announcement stripe */}
-      <SponsorsStripe />
-      
-      {/* Judges — announcement stripe */}
-      <JudgesStripe />
+      {current && (
+        <section className="py-20 px-4 sm:px-8 border-t border-grid">
+          <div className="max-w-5xl mx-auto">
+            <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-accent mb-4">Current hackathon</p>
+            <div className="paper-cut p-8 md:p-12 tilt-slight">
+              <h2 className="font-display text-3xl sm:text-5xl font-bold text-near-black mb-4">{current.displayName}</h2>
+              <p className="font-hand text-xl text-near-black/70 mb-6">{current.tagline}</p>
+              <p className="font-mono text-sm text-near-black/80 mb-8 max-w-2xl font-semibold">{current.description}</p>
+              <Link href={`/hackathons/${current.slug}/`} className="inline-block font-mono text-sm uppercase tracking-[0.15em] bg-near-black text-off-white px-6 py-3 hover:bg-accent hover:text-near-black">
+                Explore hackathon →
+              </Link>
+            </div>
+          </div>
+        </section>
+      )}
 
       {/* Why Neighborhood Hacks */}
       <section className="py-24 px-4 sm:px-8 border-t border-grid">
@@ -180,22 +155,26 @@ export default function Home() {
               READY TO BUILD?
             </h2>
             <p className="font-mono text-base text-near-black/80 mb-8 max-w-lg mx-auto font-semibold">
-              Your neighborhood has problems worth solving. Work in a team of
-              1-5 people, pick a real problem, and build the fix in a week.
+              Your neighborhood has problems worth solving. Find the current
+              challenge or explore the hackathons Neighborhood Hacks has hosted.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <Link
-                href="https://neighborhood-hacks-2026.devpost.com/"
-                className="font-mono text-sm uppercase tracking-[0.15em] bg-near-black text-off-white px-5 sm:px-8 py-4 hover:bg-accent hover:text-near-black transition-colors font-semibold"
-              >
-                REGISTER NOW →
-              </Link>
-              <Link
-                href="/challenge"
-                className="font-mono text-sm uppercase tracking-[0.15em] text-near-black border-2 border-near-black px-5 sm:px-8 py-4 hover:bg-near-black hover:text-off-white transition-colors font-semibold"
-              >
-                SEE THE CHALLENGE
-              </Link>
+              {current && (
+                <Link
+                  href={`/hackathons/${current.slug}/challenge/`}
+                  className="font-mono text-sm uppercase tracking-[0.15em] bg-near-black text-off-white px-5 sm:px-8 py-4 hover:bg-accent hover:text-near-black transition-colors font-semibold"
+                >
+                  SEE THE CHALLENGE
+                </Link>
+              )}
+              {past.length > 0 && (
+                <Link
+                  href="/hackathons/"
+                  className="font-mono text-sm uppercase tracking-[0.15em] text-near-black border-2 border-near-black px-5 sm:px-8 py-4 hover:bg-near-black hover:text-off-white transition-colors font-semibold"
+                >
+                  VIEW HACKATHONS
+                </Link>
+              )}
             </div>
           </div>
 

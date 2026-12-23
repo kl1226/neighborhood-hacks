@@ -1,7 +1,7 @@
 import { createPageMetadata } from "@/lib/seo";
 
 export const metadata = createPageMetadata({
-  title: "Neighborhood Hacks 2026 Code of Conduct",
+  title: "Neighborhood Hacks Code of Conduct",
   description:
     "Read the standards for respectful, inclusive, and safe participation across Neighborhood Hacks event spaces, plus reporting and enforcement details.",
   path: "/code-of-conduct",

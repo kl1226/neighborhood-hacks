@@ -1,4 +1,5 @@
-import { SITE_URL } from "@/lib/seo";
+import { SITE_URL, ORG_NAME, CONTACT_EMAIL } from "./site";
+import type { Hackathon } from "./hackathons/types";
 
 const organizationId = `${SITE_URL}/#organization`;
 
@@ -8,9 +9,9 @@ export const websiteStructuredData = {
     {
       "@type": "Organization",
       "@id": organizationId,
-      name: "Neighborhood Hacks",
+      name: ORG_NAME,
       url: `${SITE_URL}/`,
-      email: "contact@neighborhoodhacks.org",
+      email: CONTACT_EMAIL,
       logo: {
         "@type": "ImageObject",
         "@id": `${SITE_URL}/#logo`,
@@ -18,55 +19,40 @@ export const websiteStructuredData = {
         contentUrl: `${SITE_URL}/favicon.ico`,
         width: 1254,
         height: 1254,
-        caption: "Neighborhood Hacks",
+        caption: ORG_NAME,
       },
     },
     {
       "@type": "WebSite",
       "@id": `${SITE_URL}/#website`,
       url: `${SITE_URL}/`,
-      name: "Neighborhood Hacks",
-      alternateName: "Neighborhood Hacks 2026",
+      name: ORG_NAME,
       description:
-        "A free, global virtual hackathon for high school students building technology solutions to real problems in their communities.",
+        "Neighborhood Hacks is a student-led organization hosting hackathons where young builders solve real community problems.",
       inLanguage: "en",
       publisher: { "@id": organizationId },
     },
   ],
 };
 
-export const eventStructuredData = {
-  "@context": "https://schema.org",
-  "@type": "Event",
-  "@id": `${SITE_URL}/#event-2026`,
-  name: "Neighborhood Hacks 2026",
-  description:
-    "A free, global, seven-day virtual hackathon for high school students to design and build technology solutions to real problems in their communities.",
-  url: `${SITE_URL}/timeline/`,
-  mainEntityOfPage: `${SITE_URL}/timeline/`,
-  sameAs: "https://neighborhood-hacks-2026.devpost.com/",
-  image: `${SITE_URL}/og.png`,
-  startDate: "2026-10-16",
-  endDate: "2026-10-23",
-  eventStatus: "https://schema.org/EventScheduled",
-  eventAttendanceMode: "https://schema.org/OnlineEventAttendanceMode",
-  location: {
-    "@type": "VirtualLocation",
-    url: "https://neighborhood-hacks-2026.devpost.com/",
-  },
-  organizer: { "@id": organizationId },
-  isAccessibleForFree: true,
-  offers: {
-    "@type": "Offer",
-    url: "https://neighborhood-hacks-2026.devpost.com/",
-    price: 0,
-    priceCurrency: "USD",
-    availability: "https://schema.org/InStock",
-    validFrom: "2026-08-28",
-  },
-  audience: {
-    "@type": "EducationalAudience",
-    educationalRole: "student",
-    audienceType: "High school students",
-  },
-};
+export function eventStructuredData(hackathon: Hackathon) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Event",
+    "@id": `${SITE_URL}/hackathons/${hackathon.slug}/#event`,
+    name: hackathon.displayName,
+    description: hackathon.seoDescription,
+    url: `${SITE_URL}/hackathons/${hackathon.slug}/`,
+    mainEntityOfPage: `${SITE_URL}/hackathons/${hackathon.slug}/`,
+    sameAs: hackathon.devpostUrl,
+    image: `${SITE_URL}/og.png`,
+    eventStatus: hackathon.status === "past"
+      ? "https://schema.org/EventCompleted"
+      : "https://schema.org/EventScheduled",
+    eventAttendanceMode: "https://schema.org/OnlineEventAttendanceMode",
+    location: { "@type": "VirtualLocation", url: hackathon.devpostUrl },
+    organizer: { "@id": organizationId },
+    isAccessibleForFree: true,
+    audience: { "@type": "EducationalAudience", educationalRole: "student", audienceType: hackathon.ageLabel },
+  };
+}

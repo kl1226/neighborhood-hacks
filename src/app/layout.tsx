@@ -1,8 +1,6 @@
 import type { Metadata } from "next";
 import { Space_Grotesk, IBM_Plex_Mono, Caveat } from "next/font/google";
 import "./globals.css";
-import Navbar from "@/components/Navbar";
-import Footer from "@/components/Footer";
 import {
   HOME_DESCRIPTION,
   HOME_TITLE,
@@ -54,7 +52,7 @@ export const metadata: Metadata = {
         url: "/og.png",
         width: 1200,
         height: 630,
-        alt: "Neighborhood Hacks 2026 — Build locally, share globally",
+        alt: "Neighborhood Hacks — Build locally, share globally",
       },
     ],
   },
@@ -77,9 +75,7 @@ export default function RootLayout({
       className={`${spaceGrotesk.variable} ${ibmPlexMono.variable} ${caveat.variable}`}
     >
       <body className="grain-overlay grid-bg antialiased">
-        <Navbar />
-        <main>{children}</main>
-        <Footer />
+        {children}
       </body>
     </html>
   );

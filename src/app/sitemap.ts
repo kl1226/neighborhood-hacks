@@ -1,22 +1,25 @@
 import type { MetadataRoute } from "next";
 import { canonicalUrl } from "@/lib/seo";
+import { hackathons } from "@/lib/hackathons";
 
 export const dynamic = "force-static";
 
 const indexableRoutes = [
   "/",
   "/about",
-  "/challenge",
-  "/timeline",
-  "/judging",
   "/faq",
-  "/register",
   "/code-of-conduct",
-  "/rules",
+  "/hackathons",
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  return indexableRoutes.map((route) => ({
-    url: canonicalUrl(route),
-  }));
+  const routes = indexableRoutes.map((route) => ({ url: canonicalUrl(route) }));
+  for (const hackathon of hackathons) {
+    const base = `/hackathons/${hackathon.slug}`;
+    routes.push({ url: canonicalUrl(base) });
+    for (const subpath of ["challenge", "timeline", "judging", "prizes", "rules"]) {
+      routes.push({ url: canonicalUrl(`${base}/${subpath}`) });
+    }
+  }
+  return routes;
 }
