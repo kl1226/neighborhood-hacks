@@ -31,6 +31,8 @@ export type PrizeTier = {
   place?: string;
   title: string;
   value?: string;
+  /** Per-winner cash/credit value in USD, used to compute the total prize value. */
+  valueAmount?: number;
   winners?: number | string;
   winnerLabel?: string;
   valueLabel?: string;

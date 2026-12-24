@@ -1,4 +1,56 @@
-import type { Hackathon } from "./types";
+import type { Hackathon, PrizeSection } from "./types";
+import { getPrizeSectionValue } from "./prize-values";
+
+const ESTIMATED_PARTICIPANTS = 500;
+const PROJECT_AAL_FIRST = { credits: 1500, value: 30 };
+const PROJECT_AAL_SECOND = { credits: 1000, value: 20 };
+const PROJECT_AAL_THIRD = { credits: 500, value: 10 };
+const PROJECT_AAL_PARTICIPANT = { credits: 250, value: 5 };
+
+const prizes: PrizeSection = {
+  overall: [
+    {
+      place: "🥇", title: "FIRST PLACE", value: `$${PROJECT_AAL_FIRST.value}`, valueAmount: PROJECT_AAL_FIRST.value,
+      winners: 1, highlight: true, noCashFootnote: true,
+      items: [
+        { label: "First Place Certificate" },
+        { label: `${PROJECT_AAL_FIRST.credits} ProjectAAL credits`, note: `$${PROJECT_AAL_FIRST.value} worth` },
+      ],
+      certificate: "Neighborhood Hacks First Place Certificate",
+    },
+    {
+      place: "🥈", title: "SECOND PLACE", value: `$${PROJECT_AAL_SECOND.value}`, valueAmount: PROJECT_AAL_SECOND.value,
+      winners: 1, noCashFootnote: true,
+      items: [
+        { label: "Second Place Certificate" },
+        { label: `${PROJECT_AAL_SECOND.credits} ProjectAAL credits`, note: `$${PROJECT_AAL_SECOND.value} worth` },
+      ],
+      certificate: "Neighborhood Hacks Second Place Certificate",
+    },
+    {
+      place: "🥉", title: "THIRD PLACE", value: `$${PROJECT_AAL_THIRD.value}`, valueAmount: PROJECT_AAL_THIRD.value,
+      winners: 1, noCashFootnote: true,
+      items: [
+        { label: "Third Place Certificate" },
+        { label: `${PROJECT_AAL_THIRD.credits} ProjectAAL credits`, note: `$${PROJECT_AAL_THIRD.value} worth` },
+      ],
+      certificate: "Neighborhood Hacks Third Place Certificate",
+    },
+  ],
+  category: [],
+  participant: [
+    {
+      title: "PROJECTAAL PARTICIPATION AWARD",
+      value: `$${PROJECT_AAL_PARTICIPANT.value}`,
+      valueAmount: PROJECT_AAL_PARTICIPANT.value,
+      winners: ESTIMATED_PARTICIPANTS,
+      description: `Every participant receives ${PROJECT_AAL_PARTICIPANT.credits} ProjectAAL credits ($${PROJECT_AAL_PARTICIPANT.value} worth), based on an estimated ${ESTIMATED_PARTICIPANTS} participants.`,
+      noCashFootnote: true,
+    },
+  ],
+};
+
+const totalPrizeValue = getPrizeSectionValue(prizes);
 
 export const hackathonAccessibility2027: Hackathon = {
   slug: "accessibility-2027",
@@ -13,7 +65,7 @@ export const hackathonAccessibility2027: Hackathon = {
   teamLabel: "Individual or team (flexible)",
   ageLabel: "Students ages 13+",
   participantCountLabel: "Registration open",
-  prizeValueLabel: "Certificates & recognition",
+  prizeValueLabel: `$${totalPrizeValue.toLocaleString("en-US")} in sponsor credits`,
   description:
     "Neighborhood Hacks: Accessibility Challenge 2027 is a global hackathon for high school and college students to build technology that improves accessibility for people with disabilities. Identify a real accessibility barrier and develop a practical solution that makes everyday life more accessible, inclusive, and independent.",
   prompt: {
@@ -51,16 +103,17 @@ export const hackathonAccessibility2027: Hackathon = {
     { criterion: "PRESENTATION & CLARITY", weight: "10%", what: "Can the team clearly explain the problem, demonstrate their solution, and communicate their technical decisions?" },
   ],
   rubricNote: "how submissions will be scored",
-  prizes: {
-    overall: [
-      { place: "🥇", title: "FIRST PLACE", value: "Certificate", winners: 1, highlight: true, items: [{ label: "First Place Certificate" }], certificate: "Neighborhood Hacks First Place Certificate" },
-      { place: "🥈", title: "SECOND PLACE", value: "Certificate", winners: 1, items: [{ label: "Second Place Certificate" }], certificate: "Neighborhood Hacks Second Place Certificate" },
-      { place: "🥉", title: "THIRD PLACE", value: "Certificate", winners: 1, items: [{ label: "Third Place Certificate" }], certificate: "Neighborhood Hacks Third Place Certificate" },
-    ],
-    category: [],
-    participant: [],
-  },
-  sponsors: [],
+  prizes,
+  sponsors: [
+    {
+      name: "ProjectAAL",
+      tier: "supporting",
+      contribution:
+        "ProjectAAL: 1500 credits for first ($30), 1000 for second ($20), 500 for third ($10), and 250 credits for every participant ($5 each)",
+      logo: "/sponsors/ProjectAALLogo.png",
+      url: "https://projectaal.com/",
+    },
+  ],
   partners: [],
   judgeCompanies: [],
   judges: [],
@@ -85,10 +138,9 @@ export const hackathonAccessibility2027: Hackathon = {
   hasResults: false,
   winners: [],
   stats: [
-    { label: "Status", value: "Registration open" },
     { label: "Submission window", value: "Jan 14, 11 PM CST – Jan 19, 9 AM CST" },
     { label: "Format", value: "Virtual" },
-    { label: "Prize", value: "Certificates" },
+    { label: "Prize", value: `$${totalPrizeValue.toLocaleString("en-US")} in credits` },
     { label: "Focus", value: "Accessibility" },
   ],
   seoDescription:

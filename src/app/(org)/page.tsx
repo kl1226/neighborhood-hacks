@@ -1,4 +1,5 @@
 import Link from "next/link";
+import SponsorLogo from "@/components/SponsorLogo";
 import StructuredData from "@/components/StructuredData";
 import { createPageMetadata, HOME_DESCRIPTION, HOME_TITLE } from "@/lib/seo";
 import { websiteStructuredData } from "@/lib/structured-data";
@@ -65,6 +66,28 @@ export default function Home() {
               <Link href={`/hackathons/${current.slug}/`} className="inline-block font-mono text-sm uppercase tracking-[0.15em] bg-near-black text-off-white px-6 py-3 hover:bg-accent hover:text-near-black">
                 Explore hackathon →
               </Link>
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* Current sponsors */}
+      {current && current.sponsors.length > 0 && (
+        <section className="py-16 px-4 sm:px-8 border-t border-grid">
+          <div className="max-w-5xl mx-auto">
+            <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-accent mb-8">Current sponsors</p>
+            <div className="flex flex-wrap items-center gap-x-12 gap-y-8">
+              {current.sponsors.map((sponsor, i) => (
+                <SponsorLogo
+                  key={sponsor.name}
+                  src={sponsor.logo}
+                  name={sponsor.name}
+                  logoClassName={sponsor.logoClassName}
+                  url={sponsor.url}
+                  tilt={i % 2 === 0 ? "tilt-right" : "tilt-left"}
+                />
+              ))}
+              <span className="font-hand text-dim text-2xl tilt-right">+ more coming</span>
             </div>
           </div>
         </section>
