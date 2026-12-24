@@ -140,7 +140,7 @@ export const hackathonAccessibility2027: Hackathon = {
       tier: "supporting",
       contribution:
         "ProjectAAL: 1500 credits for first ($30), 1000 for second ($20), 500 for third ($10), and 250 credits for every participant ($5 each)",
-      logo: "/sponsors/ProjectAALLogo.png",
+      logo: "/sponsors/ProjectAALLogoWhite.png",
       url: "https://projectaal.com/",
     },
     {
