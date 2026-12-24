@@ -7,32 +7,53 @@ const PROJECT_AAL_SECOND = { credits: 1000, value: 20 };
 const PROJECT_AAL_THIRD = { credits: 500, value: 10 };
 const PROJECT_AAL_PARTICIPANT = { credits: 250, value: 5 };
 
+const DIMMER_FIRST = { label: "Lifetime of Dimmer Pro", value: 400 };
+const DIMMER_SECOND = { label: "3 years of Dimmer Pro", value: 120 };
+const DIMMER_THIRD = { label: "2 years of Dimmer Pro", value: 80 };
+const DIMMER_PARTICIPANT = { label: "1 month of Dimmer Pro", value: 5 };
+
 const prizes: PrizeSection = {
   overall: [
     {
-      place: "🥇", title: "FIRST PLACE", value: `$${PROJECT_AAL_FIRST.value}`, valueAmount: PROJECT_AAL_FIRST.value,
-      winners: 1, highlight: true, noCashFootnote: true,
+      place: "🥇",
+      title: "FIRST PLACE",
+      value: `$${PROJECT_AAL_FIRST.value + DIMMER_FIRST.value}`,
+      valueAmount: PROJECT_AAL_FIRST.value + DIMMER_FIRST.value,
+      winners: 1,
+      highlight: true,
+      noCashFootnote: true,
       items: [
         { label: "First Place Certificate" },
         { label: `${PROJECT_AAL_FIRST.credits} ProjectAAL credits`, note: `$${PROJECT_AAL_FIRST.value} worth` },
+        { label: DIMMER_FIRST.label, note: `$${DIMMER_FIRST.value} worth` },
       ],
       certificate: "Neighborhood Hacks First Place Certificate",
     },
     {
-      place: "🥈", title: "SECOND PLACE", value: `$${PROJECT_AAL_SECOND.value}`, valueAmount: PROJECT_AAL_SECOND.value,
-      winners: 1, noCashFootnote: true,
+      place: "🥈",
+      title: "SECOND PLACE",
+      value: `$${PROJECT_AAL_SECOND.value + DIMMER_SECOND.value}`,
+      valueAmount: PROJECT_AAL_SECOND.value + DIMMER_SECOND.value,
+      winners: 1,
+      noCashFootnote: true,
       items: [
         { label: "Second Place Certificate" },
         { label: `${PROJECT_AAL_SECOND.credits} ProjectAAL credits`, note: `$${PROJECT_AAL_SECOND.value} worth` },
+        { label: DIMMER_SECOND.label, note: `$${DIMMER_SECOND.value} worth` },
       ],
       certificate: "Neighborhood Hacks Second Place Certificate",
     },
     {
-      place: "🥉", title: "THIRD PLACE", value: `$${PROJECT_AAL_THIRD.value}`, valueAmount: PROJECT_AAL_THIRD.value,
-      winners: 1, noCashFootnote: true,
+      place: "🥉",
+      title: "THIRD PLACE",
+      value: `$${PROJECT_AAL_THIRD.value + DIMMER_THIRD.value}`,
+      valueAmount: PROJECT_AAL_THIRD.value + DIMMER_THIRD.value,
+      winners: 1,
+      noCashFootnote: true,
       items: [
         { label: "Third Place Certificate" },
         { label: `${PROJECT_AAL_THIRD.credits} ProjectAAL credits`, note: `$${PROJECT_AAL_THIRD.value} worth` },
+        { label: DIMMER_THIRD.label, note: `$${DIMMER_THIRD.value} worth` },
       ],
       certificate: "Neighborhood Hacks Third Place Certificate",
     },
@@ -45,6 +66,15 @@ const prizes: PrizeSection = {
       valueAmount: PROJECT_AAL_PARTICIPANT.value,
       winners: ESTIMATED_PARTICIPANTS,
       description: `Every participant receives ${PROJECT_AAL_PARTICIPANT.credits} ProjectAAL credits ($${PROJECT_AAL_PARTICIPANT.value} worth), based on an estimated ${ESTIMATED_PARTICIPANTS} participants.`,
+      noCashFootnote: true,
+    },
+    {
+      title: "DIMMER PRO PARTICIPANT AWARD",
+      value: `$${DIMMER_PARTICIPANT.value}`,
+      valueAmount: DIMMER_PARTICIPANT.value,
+      winners: ESTIMATED_PARTICIPANTS,
+      winnerLabel: "ALL PARTICIPANTS",
+      description: `All participants receive ${DIMMER_PARTICIPANT.label.toLowerCase()} ($${DIMMER_PARTICIPANT.value} worth).`,
       noCashFootnote: true,
     },
   ],
@@ -112,6 +142,20 @@ export const hackathonAccessibility2027: Hackathon = {
         "ProjectAAL: 1500 credits for first ($30), 1000 for second ($20), 500 for third ($10), and 250 credits for every participant ($5 each)",
       logo: "/sponsors/ProjectAALLogo.png",
       url: "https://projectaal.com/",
+    },
+    {
+      name: "Dimmer",
+      tier: "supporting",
+      contribution: "Dimmer: sponsor of Neighborhood Hacks",
+      logo: "/sponsors/dimmerlogowhite.png",
+      url: "https://usedimmer.com",
+    },
+    {
+      name: "Lineage",
+      tier: "supporting",
+      contribution: "Lineage: sponsor of Neighborhood Hacks",
+      logo: "/sponsors/LineageLogoCream.png",
+      url: "https://uselineage.dev",
     },
   ],
   partners: [],
