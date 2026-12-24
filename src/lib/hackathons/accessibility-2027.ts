@@ -12,48 +12,53 @@ const DIMMER_SECOND = { label: "3 years of Dimmer Pro", value: 120 };
 const DIMMER_THIRD = { label: "2 years of Dimmer Pro", value: 80 };
 const DIMMER_PARTICIPANT = { label: "1 month of Dimmer Pro", value: 5 };
 
+const MOJOAUTH_LICENSE = { label: "MojoAuth one-year license", value: 600 };
+
 const prizes: PrizeSection = {
   overall: [
     {
       place: "🥇",
       title: "FIRST PLACE",
-      value: `$${PROJECT_AAL_FIRST.value + DIMMER_FIRST.value}`,
-      valueAmount: PROJECT_AAL_FIRST.value + DIMMER_FIRST.value,
+      value: `$${PROJECT_AAL_FIRST.value + DIMMER_FIRST.value + MOJOAUTH_LICENSE.value}`,
+      valueAmount: PROJECT_AAL_FIRST.value + DIMMER_FIRST.value + MOJOAUTH_LICENSE.value,
       winners: 1,
       highlight: true,
       noCashFootnote: true,
       items: [
         { label: "First Place Certificate" },
         { label: `${PROJECT_AAL_FIRST.credits} ProjectAAL credits`, note: `$${PROJECT_AAL_FIRST.value} worth` },
-        { label: DIMMER_FIRST.label, note: `$${DIMMER_FIRST.value} worth` },
+        { label: DIMMER_FIRST.label, note: `${DIMMER_FIRST.value} worth` },
+        { label: MOJOAUTH_LICENSE.label, note: `$${MOJOAUTH_LICENSE.value} worth` },
       ],
       certificate: "Neighborhood Hacks First Place Certificate",
     },
     {
       place: "🥈",
       title: "SECOND PLACE",
-      value: `$${PROJECT_AAL_SECOND.value + DIMMER_SECOND.value}`,
-      valueAmount: PROJECT_AAL_SECOND.value + DIMMER_SECOND.value,
+      value: `$${PROJECT_AAL_SECOND.value + DIMMER_SECOND.value + MOJOAUTH_LICENSE.value}`,
+      valueAmount: PROJECT_AAL_SECOND.value + DIMMER_SECOND.value + MOJOAUTH_LICENSE.value,
       winners: 1,
       noCashFootnote: true,
       items: [
         { label: "Second Place Certificate" },
         { label: `${PROJECT_AAL_SECOND.credits} ProjectAAL credits`, note: `$${PROJECT_AAL_SECOND.value} worth` },
-        { label: DIMMER_SECOND.label, note: `$${DIMMER_SECOND.value} worth` },
+        { label: DIMMER_SECOND.label, note: `${DIMMER_SECOND.value} worth` },
+        { label: MOJOAUTH_LICENSE.label, note: `$${MOJOAUTH_LICENSE.value} worth` },
       ],
       certificate: "Neighborhood Hacks Second Place Certificate",
     },
     {
       place: "🥉",
       title: "THIRD PLACE",
-      value: `$${PROJECT_AAL_THIRD.value + DIMMER_THIRD.value}`,
-      valueAmount: PROJECT_AAL_THIRD.value + DIMMER_THIRD.value,
+      value: `$${PROJECT_AAL_THIRD.value + DIMMER_THIRD.value + MOJOAUTH_LICENSE.value}`,
+      valueAmount: PROJECT_AAL_THIRD.value + DIMMER_THIRD.value + MOJOAUTH_LICENSE.value,
       winners: 1,
       noCashFootnote: true,
       items: [
         { label: "Third Place Certificate" },
         { label: `${PROJECT_AAL_THIRD.credits} ProjectAAL credits`, note: `$${PROJECT_AAL_THIRD.value} worth` },
-        { label: DIMMER_THIRD.label, note: `$${DIMMER_THIRD.value} worth` },
+        { label: DIMMER_THIRD.label, note: `${DIMMER_THIRD.value} worth` },
+        { label: MOJOAUTH_LICENSE.label, note: `$${MOJOAUTH_LICENSE.value} worth` },
       ],
       certificate: "Neighborhood Hacks Third Place Certificate",
     },
@@ -95,7 +100,7 @@ export const hackathonAccessibility2027: Hackathon = {
   teamLabel: "Individual or team (flexible)",
   ageLabel: "Students ages 13+",
   participantCountLabel: "Registration open",
-  prizeValueLabel: `$${totalPrizeValue.toLocaleString("en-US")} in sponsor credits`,
+  prizeValueLabel: `$${totalPrizeValue.toLocaleString("en-US")} in sponsor prizes`,
   description:
     "Neighborhood Hacks: Accessibility Challenge 2027 is a global hackathon for high school and college students to build technology that improves accessibility for people with disabilities. Identify a real accessibility barrier and develop a practical solution that makes everyday life more accessible, inclusive, and independent.",
   prompt: {
@@ -135,6 +140,14 @@ export const hackathonAccessibility2027: Hackathon = {
   rubricNote: "how submissions will be scored",
   prizes,
   sponsors: [
+    {
+      name: "MojoAuth",
+      tier: "supporting",
+      contribution: "MojoAuth: three one-year licenses worth $600 each ($1,800 total) for first, second, and third place",
+      logo: "/sponsors/mojoauth.svg",
+      logoClassName: "invert",
+      url: "https://mojoauth.com/",
+    },
     {
       name: "ProjectAAL",
       tier: "supporting",
@@ -184,7 +197,7 @@ export const hackathonAccessibility2027: Hackathon = {
   stats: [
     { label: "Submission window", value: "Jan 14, 11 PM CST – Jan 19, 9 AM CST" },
     { label: "Format", value: "Virtual" },
-    { label: "Prize", value: `$${totalPrizeValue.toLocaleString("en-US")} in credits` },
+    { label: "Prize", value: `$${totalPrizeValue.toLocaleString("en-US")} in prizes` },
     { label: "Focus", value: "Accessibility" },
   ],
   seoDescription:

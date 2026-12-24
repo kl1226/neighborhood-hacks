@@ -297,7 +297,7 @@ function HackathonPrizes({ hackathon }: { hackathon: Hackathon }) {
   return (
     <PrizesLayout
       totalValue={`$${totalValue.toLocaleString("en-US")}`}
-      totalValueNote="Combined non-cash sponsor credit value"
+      totalValueNote="Combined non-cash sponsor prize value"
       devpostUrl={hackathon.devpostUrl}
       overall={overall}
       category={category}
