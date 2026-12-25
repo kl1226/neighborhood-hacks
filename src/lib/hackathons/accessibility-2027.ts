@@ -16,13 +16,16 @@ const MOJOAUTH_LICENSE = { label: "MojoAuth one-year license", value: 600 };
 const VIGILANCE_LICENSE = { label: "1-year Vigilance Core license", value: 348 };
 const VIGILANCE_FINALISTS = 7;
 
+const MOMEN_FIRST = { label: "Momen Credits", value: 2000 };
+const MOMEN_PARTICIPANT = { label: "Momen Credits", value: 100 };
+
 const prizes: PrizeSection = {
   overall: [
     {
       place: "🥇",
       title: "FIRST PLACE",
-      value: `$${PROJECT_AAL_FIRST.value + DIMMER_FIRST.value + MOJOAUTH_LICENSE.value + VIGILANCE_LICENSE.value}`,
-      valueAmount: PROJECT_AAL_FIRST.value + DIMMER_FIRST.value + MOJOAUTH_LICENSE.value + VIGILANCE_LICENSE.value,
+      value: `$${PROJECT_AAL_FIRST.value + DIMMER_FIRST.value + MOJOAUTH_LICENSE.value + VIGILANCE_LICENSE.value + MOMEN_FIRST.value}`,
+      valueAmount: PROJECT_AAL_FIRST.value + DIMMER_FIRST.value + MOJOAUTH_LICENSE.value + VIGILANCE_LICENSE.value + MOMEN_FIRST.value,
       winners: 1,
       highlight: true,
       noCashFootnote: true,
@@ -32,6 +35,7 @@ const prizes: PrizeSection = {
         { label: DIMMER_FIRST.label, note: `$${DIMMER_FIRST.value} worth` },
         { label: MOJOAUTH_LICENSE.label, note: `$${MOJOAUTH_LICENSE.value} worth` },
         { label: VIGILANCE_LICENSE.label, note: `$${VIGILANCE_LICENSE.value} worth` },
+        { label: MOMEN_FIRST.label, note: `$${MOMEN_FIRST.value.toLocaleString("en-US")} worth` },
       ],
       certificate: "Neighborhood Hacks First Place Certificate",
     },
@@ -103,6 +107,15 @@ const prizes: PrizeSection = {
     },
   ],
   participant: [
+    {
+      title: "MOMEN PARTICIPATION AWARD",
+      value: `$${MOMEN_PARTICIPANT.value}`,
+      valueAmount: MOMEN_PARTICIPANT.value,
+      winners: ESTIMATED_PARTICIPANTS,
+      winnerLabel: "ALL PARTICIPANTS",
+      description: `All participants receive ${MOMEN_PARTICIPANT.label} ($${MOMEN_PARTICIPANT.value} worth).`,
+      noCashFootnote: true,
+    },
     {
       title: "VIGILANCE FINALIST AWARD",
       value: `$${VIGILANCE_LICENSE.value}`,
@@ -187,6 +200,14 @@ export const hackathonAccessibility2027: Hackathon = {
   rubricNote: "how submissions will be scored",
   prizes,
   sponsors: [
+    {
+      name: "Momen",
+      tier: "supporting",
+      contribution: "Momen: $2,000 in Momen credits for first place and $100 in Momen credits for every participant",
+      logo: "/sponsors/Momen-logo-2026.png",
+      logoClassName: "!w-64 sm:!w-80 rounded-sm bg-off-white px-3 py-2",
+      url: "https://momen.app/",
+    },
     {
       name: "MeDo",
       tier: "supporting",
