@@ -19,13 +19,16 @@ const VIGILANCE_FINALISTS = 7;
 const MOMEN_FIRST = { label: "Momen Credits", value: 2000 };
 const MOMEN_PARTICIPANT = { label: "Momen Credits", value: 100 };
 
+const FULMINARE_WINNER = { label: "3 months of Fulminare’s Maximus Plan", value: 144 };
+const FULMINARE_PARTICIPANT = { label: "1 month of Fulminare’s Lumen Plan", value: 8 };
+
 const prizes: PrizeSection = {
   overall: [
     {
       place: "🥇",
       title: "FIRST PLACE",
-      value: `$${PROJECT_AAL_FIRST.value + DIMMER_FIRST.value + MOJOAUTH_LICENSE.value + VIGILANCE_LICENSE.value + MOMEN_FIRST.value}`,
-      valueAmount: PROJECT_AAL_FIRST.value + DIMMER_FIRST.value + MOJOAUTH_LICENSE.value + VIGILANCE_LICENSE.value + MOMEN_FIRST.value,
+      value: `$${PROJECT_AAL_FIRST.value + DIMMER_FIRST.value + MOJOAUTH_LICENSE.value + VIGILANCE_LICENSE.value + MOMEN_FIRST.value + FULMINARE_WINNER.value}`,
+      valueAmount: PROJECT_AAL_FIRST.value + DIMMER_FIRST.value + MOJOAUTH_LICENSE.value + VIGILANCE_LICENSE.value + MOMEN_FIRST.value + FULMINARE_WINNER.value,
       winners: 1,
       highlight: true,
       noCashFootnote: true,
@@ -35,6 +38,7 @@ const prizes: PrizeSection = {
         { label: DIMMER_FIRST.label, note: `$${DIMMER_FIRST.value} worth` },
         { label: MOJOAUTH_LICENSE.label, note: `$${MOJOAUTH_LICENSE.value} worth` },
         { label: VIGILANCE_LICENSE.label, note: `$${VIGILANCE_LICENSE.value} worth` },
+        { label: FULMINARE_WINNER.label, note: `$${FULMINARE_WINNER.value} worth` },
         { label: MOMEN_FIRST.label, note: `$${MOMEN_FIRST.value.toLocaleString("en-US")} worth` },
       ],
       certificate: "Neighborhood Hacks First Place Certificate",
@@ -42,8 +46,8 @@ const prizes: PrizeSection = {
     {
       place: "🥈",
       title: "SECOND PLACE",
-      value: `$${PROJECT_AAL_SECOND.value + DIMMER_SECOND.value + MOJOAUTH_LICENSE.value + VIGILANCE_LICENSE.value}`,
-      valueAmount: PROJECT_AAL_SECOND.value + DIMMER_SECOND.value + MOJOAUTH_LICENSE.value + VIGILANCE_LICENSE.value,
+      value: `$${PROJECT_AAL_SECOND.value + DIMMER_SECOND.value + MOJOAUTH_LICENSE.value + VIGILANCE_LICENSE.value + FULMINARE_WINNER.value}`,
+      valueAmount: PROJECT_AAL_SECOND.value + DIMMER_SECOND.value + MOJOAUTH_LICENSE.value + VIGILANCE_LICENSE.value + FULMINARE_WINNER.value,
       winners: 1,
       noCashFootnote: true,
       items: [
@@ -52,14 +56,15 @@ const prizes: PrizeSection = {
         { label: DIMMER_SECOND.label, note: `$${DIMMER_SECOND.value} worth` },
         { label: MOJOAUTH_LICENSE.label, note: `$${MOJOAUTH_LICENSE.value} worth` },
         { label: VIGILANCE_LICENSE.label, note: `$${VIGILANCE_LICENSE.value} worth` },
+        { label: FULMINARE_WINNER.label, note: `$${FULMINARE_WINNER.value} worth` },
       ],
       certificate: "Neighborhood Hacks Second Place Certificate",
     },
     {
       place: "🥉",
       title: "THIRD PLACE",
-      value: `$${PROJECT_AAL_THIRD.value + DIMMER_THIRD.value + MOJOAUTH_LICENSE.value + VIGILANCE_LICENSE.value}`,
-      valueAmount: PROJECT_AAL_THIRD.value + DIMMER_THIRD.value + MOJOAUTH_LICENSE.value + VIGILANCE_LICENSE.value,
+      value: `$${PROJECT_AAL_THIRD.value + DIMMER_THIRD.value + MOJOAUTH_LICENSE.value + VIGILANCE_LICENSE.value + FULMINARE_WINNER.value}`,
+      valueAmount: PROJECT_AAL_THIRD.value + DIMMER_THIRD.value + MOJOAUTH_LICENSE.value + VIGILANCE_LICENSE.value + FULMINARE_WINNER.value,
       winners: 1,
       noCashFootnote: true,
       items: [
@@ -68,6 +73,7 @@ const prizes: PrizeSection = {
         { label: DIMMER_THIRD.label, note: `$${DIMMER_THIRD.value} worth` },
         { label: MOJOAUTH_LICENSE.label, note: `$${MOJOAUTH_LICENSE.value} worth` },
         { label: VIGILANCE_LICENSE.label, note: `$${VIGILANCE_LICENSE.value} worth` },
+        { label: FULMINARE_WINNER.label, note: `$${FULMINARE_WINNER.value} worth` },
       ],
       certificate: "Neighborhood Hacks Third Place Certificate",
     },
@@ -107,6 +113,15 @@ const prizes: PrizeSection = {
     },
   ],
   participant: [
+    {
+      title: "FULMINARE PARTICIPATION AWARD",
+      value: `$${FULMINARE_PARTICIPANT.value}`,
+      valueAmount: FULMINARE_PARTICIPANT.value,
+      winners: ESTIMATED_PARTICIPANTS,
+      winnerLabel: "ALL PARTICIPANTS",
+      description: `All participants receive ${FULMINARE_PARTICIPANT.label} ($${FULMINARE_PARTICIPANT.value} worth).`,
+      noCashFootnote: true,
+    },
     {
       title: "MOMEN PARTICIPATION AWARD",
       value: `$${MOMEN_PARTICIPANT.value}`,
@@ -200,6 +215,13 @@ export const hackathonAccessibility2027: Hackathon = {
   rubricNote: "how submissions will be scored",
   prizes,
   sponsors: [
+    {
+      name: "Fulminare",
+      tier: "supporting",
+      contribution: "Fulminare: 3 months of the Maximus Plan ($144 each) for the top three winners and 1 month of the Lumen Plan ($8 each) for all participants",
+      logo: "/sponsors/FulminareLogo.png",
+      url: "https://fulmina.re",
+    },
     {
       name: "Momen",
       tier: "supporting",
