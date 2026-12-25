@@ -68,7 +68,40 @@ const prizes: PrizeSection = {
       certificate: "Neighborhood Hacks Third Place Certificate",
     },
   ],
-  category: [],
+  category: [
+    {
+      title: "BEST USE OF MEDO — FIRST PLACE",
+      value: "$10",
+      valueAmount: 10,
+      winners: 1,
+      noCashFootnote: true,
+      items: [{ label: "1,000 MeDo credits", note: "$10 worth" }],
+    },
+    {
+      title: "BEST USE OF MEDO — SECOND PLACE",
+      value: "$5",
+      valueAmount: 5,
+      winners: 1,
+      noCashFootnote: true,
+      items: [{ label: "500 MeDo credits", note: "$5 worth" }],
+    },
+    {
+      title: "BEST USE OF MEDO — THIRD PLACE",
+      value: "$3",
+      valueAmount: 3,
+      winners: 1,
+      noCashFootnote: true,
+      items: [{ label: "300 MeDo credits", note: "$3 worth" }],
+    },
+    {
+      title: "BEST USE OF MEDO — EXCELLENCE AWARD",
+      value: "$1",
+      valueAmount: 1,
+      winners: 1,
+      noCashFootnote: true,
+      items: [{ label: "100 MeDo credits (one team)", note: "$1 worth" }],
+    },
+  ],
   participant: [
     {
       title: "VIGILANCE FINALIST AWARD",
@@ -154,6 +187,13 @@ export const hackathonAccessibility2027: Hackathon = {
   rubricNote: "how submissions will be scored",
   prizes,
   sponsors: [
+    {
+      name: "MeDo",
+      tier: "supporting",
+      contribution: "MeDo: 1,900 credits ($19 total) for the Best Use of MeDo Award, including first, second, third place, and one Excellence Award team",
+      logo: "/sponsors/MeDoLogo.png",
+      url: "https://medo.dev/",
+    },
     {
       name: "Vigilance",
       tier: "supporting",
