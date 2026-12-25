@@ -13,58 +13,72 @@ const DIMMER_THIRD = { label: "2 years of Dimmer Pro", value: 80 };
 const DIMMER_PARTICIPANT = { label: "1 month of Dimmer Pro", value: 5 };
 
 const MOJOAUTH_LICENSE = { label: "MojoAuth one-year license", value: 600 };
+const VIGILANCE_LICENSE = { label: "1-year Vigilance Core license", value: 348 };
+const VIGILANCE_FINALISTS = 7;
 
 const prizes: PrizeSection = {
   overall: [
     {
       place: "🥇",
       title: "FIRST PLACE",
-      value: `$${PROJECT_AAL_FIRST.value + DIMMER_FIRST.value + MOJOAUTH_LICENSE.value}`,
-      valueAmount: PROJECT_AAL_FIRST.value + DIMMER_FIRST.value + MOJOAUTH_LICENSE.value,
+      value: `$${PROJECT_AAL_FIRST.value + DIMMER_FIRST.value + MOJOAUTH_LICENSE.value + VIGILANCE_LICENSE.value}`,
+      valueAmount: PROJECT_AAL_FIRST.value + DIMMER_FIRST.value + MOJOAUTH_LICENSE.value + VIGILANCE_LICENSE.value,
       winners: 1,
       highlight: true,
       noCashFootnote: true,
       items: [
         { label: "First Place Certificate" },
         { label: `${PROJECT_AAL_FIRST.credits} ProjectAAL credits`, note: `$${PROJECT_AAL_FIRST.value} worth` },
-        { label: DIMMER_FIRST.label, note: `${DIMMER_FIRST.value} worth` },
+        { label: DIMMER_FIRST.label, note: `$${DIMMER_FIRST.value} worth` },
         { label: MOJOAUTH_LICENSE.label, note: `$${MOJOAUTH_LICENSE.value} worth` },
+        { label: VIGILANCE_LICENSE.label, note: `$${VIGILANCE_LICENSE.value} worth` },
       ],
       certificate: "Neighborhood Hacks First Place Certificate",
     },
     {
       place: "🥈",
       title: "SECOND PLACE",
-      value: `$${PROJECT_AAL_SECOND.value + DIMMER_SECOND.value + MOJOAUTH_LICENSE.value}`,
-      valueAmount: PROJECT_AAL_SECOND.value + DIMMER_SECOND.value + MOJOAUTH_LICENSE.value,
+      value: `$${PROJECT_AAL_SECOND.value + DIMMER_SECOND.value + MOJOAUTH_LICENSE.value + VIGILANCE_LICENSE.value}`,
+      valueAmount: PROJECT_AAL_SECOND.value + DIMMER_SECOND.value + MOJOAUTH_LICENSE.value + VIGILANCE_LICENSE.value,
       winners: 1,
       noCashFootnote: true,
       items: [
         { label: "Second Place Certificate" },
         { label: `${PROJECT_AAL_SECOND.credits} ProjectAAL credits`, note: `$${PROJECT_AAL_SECOND.value} worth` },
-        { label: DIMMER_SECOND.label, note: `${DIMMER_SECOND.value} worth` },
+        { label: DIMMER_SECOND.label, note: `$${DIMMER_SECOND.value} worth` },
         { label: MOJOAUTH_LICENSE.label, note: `$${MOJOAUTH_LICENSE.value} worth` },
+        { label: VIGILANCE_LICENSE.label, note: `$${VIGILANCE_LICENSE.value} worth` },
       ],
       certificate: "Neighborhood Hacks Second Place Certificate",
     },
     {
       place: "🥉",
       title: "THIRD PLACE",
-      value: `$${PROJECT_AAL_THIRD.value + DIMMER_THIRD.value + MOJOAUTH_LICENSE.value}`,
-      valueAmount: PROJECT_AAL_THIRD.value + DIMMER_THIRD.value + MOJOAUTH_LICENSE.value,
+      value: `$${PROJECT_AAL_THIRD.value + DIMMER_THIRD.value + MOJOAUTH_LICENSE.value + VIGILANCE_LICENSE.value}`,
+      valueAmount: PROJECT_AAL_THIRD.value + DIMMER_THIRD.value + MOJOAUTH_LICENSE.value + VIGILANCE_LICENSE.value,
       winners: 1,
       noCashFootnote: true,
       items: [
         { label: "Third Place Certificate" },
         { label: `${PROJECT_AAL_THIRD.credits} ProjectAAL credits`, note: `$${PROJECT_AAL_THIRD.value} worth` },
-        { label: DIMMER_THIRD.label, note: `${DIMMER_THIRD.value} worth` },
+        { label: DIMMER_THIRD.label, note: `$${DIMMER_THIRD.value} worth` },
         { label: MOJOAUTH_LICENSE.label, note: `$${MOJOAUTH_LICENSE.value} worth` },
+        { label: VIGILANCE_LICENSE.label, note: `$${VIGILANCE_LICENSE.value} worth` },
       ],
       certificate: "Neighborhood Hacks Third Place Certificate",
     },
   ],
   category: [],
   participant: [
+    {
+      title: "VIGILANCE FINALIST AWARD",
+      value: `$${VIGILANCE_LICENSE.value}`,
+      valueAmount: VIGILANCE_LICENSE.value,
+      winners: VIGILANCE_FINALISTS,
+      winnerLabel: "7 ADDITIONAL FINALISTS",
+      description: `Seven finalists outside the top three each receive a ${VIGILANCE_LICENSE.label} ($${VIGILANCE_LICENSE.value} worth).`,
+      noCashFootnote: true,
+    },
     {
       title: "PROJECTAAL PARTICIPATION AWARD",
       value: `$${PROJECT_AAL_PARTICIPANT.value}`,
@@ -140,6 +154,13 @@ export const hackathonAccessibility2027: Hackathon = {
   rubricNote: "how submissions will be scored",
   prizes,
   sponsors: [
+    {
+      name: "Vigilance",
+      tier: "supporting",
+      contribution: "Vigilance: ten 1-year Vigilance Core licenses worth $348 each ($3,480 total), for the top three winners and seven additional finalists",
+      logo: "/sponsors/VigilanceLogo.png",
+      url: "https://vigihq.com/",
+    },
     {
       name: "MojoAuth",
       tier: "supporting",
