@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useState } from "react";
 import { DISCORD_URL } from "@/lib/site";
 import { getCurrentHackathon } from "@/lib/hackathons";
@@ -15,7 +16,8 @@ const navLinks = [
 export default function OrgNavbar() {
   const [isOpen, setIsOpen] = useState(false);
   const current = getCurrentHackathon();
-  const ctaHref = current ? `/hackathons/${current.slug}/` : "/hackathons/";
+  const isHome = usePathname() === "/";
+  const ctaHref = isHome || !current ? "/hackathons/" : `/hackathons/${current.slug}/`;
   const ctaLabel = current ? "CURRENT HACKATHON →" : "HACKATHONS →";
 
   return (

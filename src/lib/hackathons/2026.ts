@@ -1,5 +1,12 @@
 import type { Hackathon } from "./types";
 
+export const october2026Stats = {
+  participants: "640+",
+  countries: "61+",
+  submissions: "161",
+  prizeValue: "$57,866+",
+};
+
 export const hackathon2026: Hackathon = {
   slug: "2026",
   displayName: "Neighborhood Hacks 2026 Global Hackathon",
@@ -12,8 +19,8 @@ export const hackathon2026: Hackathon = {
   locationLabel: "Worldwide",
   teamLabel: "Teams of 1-5",
   ageLabel: "High school students (ages 13-21 / secondary school)",
-  participantCountLabel: "650+ participants",
-  prizeValueLabel: "$57,866+ in prizes",
+  participantCountLabel: `${october2026Stats.participants} participants`,
+  prizeValueLabel: `${october2026Stats.prizeValue} in prizes`,
   description:
     "A global hackathon for high schoolers. Over seven days, students from every continent design and build solutions to challenges in their own communities.",
   prompt: {
@@ -210,10 +217,10 @@ export const hackathon2026: Hackathon = {
     { title: "Winners & finalists", description: "Winners and finalists were recognized through the 2026 awards, certificates, and feedback flow. Use the results page to look up project feedback and participation certificates." },
   ],
   stats: [
-    { label: "Participants", value: "650+" },
+    { label: "Participants", value: october2026Stats.participants },
     { label: "Format", value: "Virtual" },
     { label: "Duration", value: "7 days" },
-    { label: "Prize value", value: "$57,866+" },
+    { label: "Prize value", value: october2026Stats.prizeValue },
   ],
   seoDescription:
     "Neighborhood Hacks 2026 Global Hackathon was a free seven-day virtual hackathon where high school students worldwide built solutions to real community problems.",

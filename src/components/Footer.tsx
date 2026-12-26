@@ -15,8 +15,7 @@ export default function Footer() {
   return (
     <footer className="torn-paper-top py-12 px-4 sm:px-8 mt-12">
       <div className="max-w-6xl mx-auto">
-        {/* Top section — asymmetric layout */}
-        <div className="grid grid-cols-1 lg:grid-cols-4 gap-12 lg:gap-8 mb-12">
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-12 lg:gap-8">
           {/* Branding — tilted slightly */}
           <div className="tilt-slight">
             <Link href="/" className="inline-block">
@@ -80,21 +79,6 @@ export default function Footer() {
               </li>
             </ul>
           </div>
-        </div>
-
-        {/* Bottom bar — editorial style */}
-        <div className="border-t border-near-black/10 pt-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-          <div className="flex items-center gap-4">
-            <span className="font-mono text-[11px] uppercase tracking-[0.15em] text-near-black/50 font-semibold">
-              © {new Date().getFullYear()}
-            </span>
-            <span className="font-mono text-[11px] uppercase tracking-[0.15em] text-near-black/50 font-semibold">
-              ALL RIGHTS RESERVED
-            </span>
-          </div>
-          <p className="font-hand text-lg text-near-black/60">
-            made by students, for students ♡
-          </p>
         </div>
       </div>
     </footer>
