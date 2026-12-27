@@ -277,7 +277,9 @@ export const hackathonAccessibility2027: Hackathon = {
   ],
   partners: [],
   judgeCompanies: [],
-  judges: [],
+  judges: [
+    { name: "Eugene Novikov", title: "Senior Software Engineer", company: "Sber" },
+  ],
   rules: [
     { title: "1. ELIGIBILITY", bullets: ["Open to students ages 13+ worldwide.", "Companies/professional organizations are excluded from participation.", "All countries/territories, excluding standard exceptions (see Devpost rules for full details)."] },
     { title: "2. REGISTRATION", style: "paper", bullets: ["Register on Devpost individually or with a team.", "Join the Discord and follow official Neighborhood Hacks announcements."] },

@@ -2,13 +2,14 @@
 
 import { useState } from "react";
 import { judgePanelists } from "@/lib/judges";
+import type { Judge } from "@/lib/hackathons/types";
 
-function JudgePhoto({ image, alt }: { image: string; alt: string }) {
+function JudgePhoto({ image, alt }: { image?: string; alt: string }) {
   const [failed, setFailed] = useState(false);
 
   return (
     <div className="w-24 h-24 sm:w-28 sm:h-28 shrink-0 overflow-hidden rounded-full">
-      {!failed ? (
+      {!failed && image ? (
         // eslint-disable-next-line @next/next/no-img-element
         <img
           src={image}
@@ -25,7 +26,7 @@ function JudgePhoto({ image, alt }: { image: string; alt: string }) {
   );
 }
 
-export default function JudgePanel() {
+export default function JudgePanel({ judges = judgePanelists }: { judges?: Judge[] }) {
   return (
     <div className="mt-20">
       <div className="flex items-end gap-4">
@@ -41,7 +42,7 @@ export default function JudgePanel() {
       </p>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-8 mt-10">
-        {judgePanelists.map((judge, i) => {
+        {judges.map((judge, i) => {
           const isPaper = i % 2 === 0;
           return (
             <div

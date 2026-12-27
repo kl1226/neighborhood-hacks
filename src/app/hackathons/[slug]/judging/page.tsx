@@ -122,6 +122,7 @@ export default async function JudgingPage({ params }: { params: Promise<{ slug: 
             </div>
           ))}
         </div>
+        {h.judges.length > 0 && <JudgePanel judges={h.judges} />}
       </div>
     </section>
   );
