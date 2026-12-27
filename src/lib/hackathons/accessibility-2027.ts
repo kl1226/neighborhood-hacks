@@ -278,6 +278,7 @@ export const hackathonAccessibility2027: Hackathon = {
   partners: [],
   judgeCompanies: [],
   judges: [
+    { name: "Caleb Gleason", title: "Co-Founder", company: "Neighborhood Hacks" },
     { name: "Eugene Novikov", title: "Senior Software Engineer", company: "Sber", image: "/judges/EugeneNovikov.jpeg" },
   ],
   rules: [
