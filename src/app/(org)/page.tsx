@@ -37,7 +37,7 @@ export default function Home() {
             We organize student hackathons where young builders identify real problems,
             work with their communities, and ship useful technology.
           </p>
-          <div className="flex flex-col sm:flex-row gap-4 mt-4">
+          <div className="flex flex-col sm:flex-row gap-4">
             {current && (
               <Link
                 href="/hackathons/"
