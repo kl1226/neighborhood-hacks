@@ -11,7 +11,6 @@ export const hackathon2026: Hackathon = {
   slug: "2026",
   displayName: "Neighborhood Hacks 2026 Global Hackathon",
   shortName: "2026 Global Hackathon",
-  tagline: "Build locally, share globally",
   heroLabel: "2026 — GLOBAL VIRTUAL EVENT",
   status: "past",
   format: "Virtual hackathon",

@@ -3,7 +3,6 @@ Neighborhood Hacks — Website Content & Branding Guide
 1. Branding Direction
 Name
 Neighborhood Hacks
-Tagline: "Build locally, share globally"
 Brand voice
 Warm, not corporate. Talk to a 16-year-old like a peer, not a sponsor deck.
 Grounded, not hypey. Avoid generic hackathon hype language ("disrupt," "innovate," "10x"). Say what you mean plainly.

@@ -27,9 +27,6 @@ export default function Footer() {
                 HACKS
               </span>
             </Link>
-            <p className="font-hand text-lg text-near-black/60 mt-3">
-              Build locally, share globally
-            </p>
           </div>
 
           {/* Links */}

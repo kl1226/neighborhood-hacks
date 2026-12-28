@@ -33,10 +33,7 @@ export default function Home() {
             NEIGHBORHOOD{" "}
             <span className="block text-accent">HACKS</span>
           </h1>
-          <p className="font-hand text-3xl md:text-4xl text-dim tilt-left">
-            Build locally, share globally
-          </p>
-          <p className="font-mono text-sm sm:text-base text-gray leading-relaxed max-w-xl font-semibold">
+          <p className="font-mono text-sm sm:text-base text-gray leading-relaxed max-w-xl font-semibold mb-9 md:mb-10">
             We organize student hackathons where young builders identify real problems,
             work with their communities, and ship useful technology.
           </p>

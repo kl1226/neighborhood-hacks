@@ -25,7 +25,6 @@ Turn Neighborhood Hacks from a single-event site into an organization site that 
 ### 2027 — Neighborhood Hacks: Accessibility Challenge 2027 (current)
 - Slug: `accessibility-2027`
 - Path: `/hackathons/accessibility-2027/`
-- Tagline: “Build Without Barriers”
 - Status: current / opening soon
 - Format: Online, Public
 - Eligibility: Ages 13+ only; Students only; no companies/pro orgs; all countries/territories excluding standard exceptions

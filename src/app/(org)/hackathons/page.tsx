@@ -32,9 +32,6 @@ export default function HackathonsArchive() {
                 <h2 className={`font-display text-2xl font-bold text-balance mb-3 ${isCurrent ? "" : "text-off-white"}`}>
                   {hackathon.displayName}
                 </h2>
-                <p className={`font-hand text-lg mb-4 ${isCurrent ? "text-near-black/70" : "text-dim"}`}>
-                  {hackathon.tagline}
-                </p>
                 <p className={`font-mono text-sm leading-relaxed font-semibold ${isCurrent ? "text-near-black/80" : "text-gray"}`}>
                   {hackathon.description}
                 </p>

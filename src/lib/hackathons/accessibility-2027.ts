@@ -166,7 +166,6 @@ export const hackathonAccessibility2027: Hackathon = {
   slug: "accessibility-2027",
   displayName: "Neighborhood Hacks: Accessibility Challenge 2027",
   shortName: "Accessibility Challenge 2027",
-  tagline: "Build Without Barriers",
   heroLabel: "2027 — ACCESSIBILITY CHALLENGE",
   status: "current",
   format: "Virtual hackathon",

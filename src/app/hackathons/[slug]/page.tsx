@@ -33,7 +33,6 @@ export default async function HackathonLanding({ params }: { params: Promise<{ s
           <h1 className="font-display text-[clamp(2.8rem,9vw,8rem)] font-bold text-off-white leading-[0.88] mb-6">
             {hackathon.displayName}
           </h1>
-          <p className="font-hand text-3xl text-dim mb-8 tilt-left">{hackathon.tagline}</p>
           <p className="font-mono text-sm sm:text-base text-gray leading-relaxed max-w-2xl mb-10 font-semibold">
             {hackathon.description}
           </p>

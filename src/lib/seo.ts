@@ -11,7 +11,7 @@ const SOCIAL_IMAGE = {
   url: `${SITE_URL}${DEFAULT_SOCIAL_IMAGE}`,
   width: 1200,
   height: 630,
-  alt: "Neighborhood Hacks — Build locally, share globally",
+  alt: SITE_NAME,
 };
 
 type PageMetadataOptions = {
@@ -62,6 +62,6 @@ export function createHackathonMetadata(hackathon: Hackathon, subpath = "", titl
     title,
     description: hackathon.seoDescription,
     path: hackathonPath(hackathon.slug, subpath),
-    imageAlt: `${hackathon.displayName} — ${hackathon.tagline}`,
+    imageAlt: hackathon.displayName,
   });
 }

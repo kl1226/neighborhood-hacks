@@ -1,4 +1,4 @@
-import { SITE_URL, ORG_NAME, CONTACT_EMAIL } from "./site";
+import { SITE_URL, ORG_NAME, CONTACT_EMAIL, DEFAULT_SOCIAL_IMAGE } from "./site";
 import type { Hackathon } from "./hackathons/types";
 
 const organizationId = `${SITE_URL}/#organization`;
@@ -45,7 +45,7 @@ export function eventStructuredData(hackathon: Hackathon) {
     url: `${SITE_URL}/hackathons/${hackathon.slug}/`,
     mainEntityOfPage: `${SITE_URL}/hackathons/${hackathon.slug}/`,
     sameAs: hackathon.devpostUrl,
-    image: `${SITE_URL}/og.png`,
+    image: `${SITE_URL}${DEFAULT_SOCIAL_IMAGE}`,
     eventStatus: hackathon.status === "past"
       ? "https://schema.org/EventCompleted"
       : "https://schema.org/EventScheduled",

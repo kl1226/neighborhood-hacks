@@ -1,7 +1,5 @@
 # Neighborhood Hacks
 
-> "Build locally, share globally"
-
 A global hackathon website for high schoolers solving real problems in their own communities.
 
 ## Tech Stack

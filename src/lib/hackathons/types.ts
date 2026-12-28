@@ -90,7 +90,6 @@ export type Hackathon = {
   slug: string;
   displayName: string;
   shortName: string;
-  tagline: string;
   heroLabel: string;
   status: HackathonStatus;
   format: string;

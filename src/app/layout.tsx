@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Space_Grotesk, IBM_Plex_Mono, Caveat } from "next/font/google";
 import "./globals.css";
+import { DEFAULT_SOCIAL_IMAGE } from "@/lib/site";
 import {
   HOME_DESCRIPTION,
   HOME_TITLE,
@@ -49,10 +50,10 @@ export const metadata: Metadata = {
     description: HOME_DESCRIPTION,
     images: [
       {
-        url: "/og.png",
+        url: DEFAULT_SOCIAL_IMAGE,
         width: 1200,
         height: 630,
-        alt: "Neighborhood Hacks — Build locally, share globally",
+        alt: SITE_NAME,
       },
     ],
   },
@@ -60,7 +61,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: HOME_TITLE,
     description: HOME_DESCRIPTION,
-    images: ["/og.png"],
+    images: [DEFAULT_SOCIAL_IMAGE],
   },
 };
 
