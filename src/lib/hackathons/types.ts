@@ -71,6 +71,7 @@ export type Judge = {
   name: string;
   title: string;
   company: string;
+  credential?: string;
   image?: string;
 };
 

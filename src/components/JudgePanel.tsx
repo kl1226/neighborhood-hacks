@@ -81,6 +81,13 @@ export default function JudgePanel({ judges = judgePanelists }: { judges?: Judge
                     <span className="w-2 h-2 rounded-full bg-accent opacity-80 inline-block" />
                     {judge.company}
                   </div>
+                  {judge.credential && (
+                    <div className={`font-mono text-xs uppercase tracking-[0.15em] mt-2 ${
+                      isPaper ? "text-near-black/60" : "text-gray"
+                    }`}>
+                      {judge.credential}
+                    </div>
+                  )}
                 </div>
               </div>
             </div>

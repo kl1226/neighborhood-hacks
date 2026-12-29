@@ -280,6 +280,7 @@ export const hackathonAccessibility2027: Hackathon = {
     { name: "Caleb Gleason", title: "Co-Founder", company: "Neighborhood Hacks", image: "/judges/CalebGleason.jpeg" },
     { name: "Evgenii Novikov", title: "Senior Software Engineer", company: "Sber", image: "/judges/EugeneNovikov.jpeg" },
     { name: "Chahat Gupta", title: "Senior Business Analyst, Commercial Fraud Strategy", company: "Capital One", image: "/judges/ChahatGupta.jpeg" },
+    { name: "Rahul Ratra", title: "Staff Software Engineer", company: "Walmart", credential: "IEEE Senior Member", image: "/judges/RahulRatra.jpg" },
   ],
   rules: [
     { title: "1. ELIGIBILITY", bullets: ["Open to students ages 13+ worldwide.", "Companies/professional organizations are excluded from participation.", "All countries/territories, excluding standard exceptions (see Devpost rules for full details)."] },
