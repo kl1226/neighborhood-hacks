@@ -169,7 +169,7 @@ export const hackathonAccessibility2027: Hackathon = {
   heroLabel: "2027 — ACCESSIBILITY CHALLENGE",
   status: "current",
   format: "Virtual hackathon",
-  dateLabel: "Submissions: January 14–19, 2027",
+  dateLabel: "Submissions: January 14–18, 2027",
   locationLabel: "Worldwide",
   teamLabel: "Individual or team (flexible)",
   ageLabel: "Students ages 13+",
@@ -194,7 +194,7 @@ export const hackathonAccessibility2027: Hackathon = {
   timeline: [
     { date: "OPEN NOW", title: "REGISTRATION OPENS", description: "Registration is open now on Devpost." },
     { date: "January 14 · 11:00 PM CST", title: "SUBMISSIONS OPEN", description: "The official hacking period and project submission window begin." },
-    { date: "January 19 · 9:00 AM CST", title: "SUBMISSIONS CLOSE", description: "Submit your completed project on Devpost before the deadline." },
+    { date: "January 18 · 11:45 PM CST", title: "SUBMISSIONS CLOSE", description: "Submit your completed project on Devpost before the deadline." },
     { date: "January 19", title: "JUDGING BEGINS", description: "Judges begin reviewing submissions against the published rubric." },
     { date: "TBD", title: "JUDGING ENDS", description: "The judging end date will be announced." },
     { date: "TBD", title: "WINNERS ANNOUNCED", description: "The winners will be announced after judging is complete." },
@@ -302,7 +302,7 @@ export const hackathonAccessibility2027: Hackathon = {
   hasResults: false,
   winners: [],
   stats: [
-    { label: "Submission window", value: "Jan 14, 11 PM CST – Jan 19, 9 AM CST" },
+    { label: "Submission window", value: "Jan 14, 11 PM CST – Jan 18, 11:45 PM CST" },
     { label: "Format", value: "Virtual" },
     { label: "Prize", value: `$${totalPrizeValue.toLocaleString("en-US")} in prizes` },
     { label: "Focus", value: "Accessibility" },
