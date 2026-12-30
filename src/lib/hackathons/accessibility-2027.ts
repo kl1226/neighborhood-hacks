@@ -22,18 +22,23 @@ const MOMEN_PARTICIPANT = { label: "Momen Credits", value: 100 };
 const FULMINARE_WINNER = { label: "3 months of Fulminare’s Maximus Plan", value: 144 };
 const FULMINARE_PARTICIPANT = { label: "1 month of Fulminare’s Lumen Plan", value: 8 };
 
+const CODECRAFTERS_FIRST = { label: "2-year CodeCrafters VIP membership", value: 720 };
+const CODECRAFTERS_SECOND = { label: "1-year CodeCrafters VIP membership", value: 360 };
+const CODECRAFTERS_THIRD = { label: "6-month CodeCrafters VIP membership", value: 180 };
+
 const prizes: PrizeSection = {
   overall: [
     {
       place: "🥇",
       title: "FIRST PLACE",
-      value: `$${PROJECT_AAL_FIRST.value + DIMMER_FIRST.value + MOJOAUTH_LICENSE.value + VIGILANCE_LICENSE.value + MOMEN_FIRST.value + FULMINARE_WINNER.value}`,
-      valueAmount: PROJECT_AAL_FIRST.value + DIMMER_FIRST.value + MOJOAUTH_LICENSE.value + VIGILANCE_LICENSE.value + MOMEN_FIRST.value + FULMINARE_WINNER.value,
+      value: `$${PROJECT_AAL_FIRST.value + DIMMER_FIRST.value + MOJOAUTH_LICENSE.value + VIGILANCE_LICENSE.value + MOMEN_FIRST.value + FULMINARE_WINNER.value + CODECRAFTERS_FIRST.value}+`,
+      valueAmount: PROJECT_AAL_FIRST.value + DIMMER_FIRST.value + MOJOAUTH_LICENSE.value + VIGILANCE_LICENSE.value + MOMEN_FIRST.value + FULMINARE_WINNER.value + CODECRAFTERS_FIRST.value,
       winners: 1,
       highlight: true,
       noCashFootnote: true,
       items: [
         { label: "First Place Certificate" },
+        { label: `${CODECRAFTERS_FIRST.label} for every member of the winning team`, note: `$${CODECRAFTERS_FIRST.value} worth per team member` },
         { label: `${PROJECT_AAL_FIRST.credits} ProjectAAL credits`, note: `$${PROJECT_AAL_FIRST.value} worth` },
         { label: DIMMER_FIRST.label, note: `$${DIMMER_FIRST.value} worth` },
         { label: MOJOAUTH_LICENSE.label, note: `$${MOJOAUTH_LICENSE.value} worth` },
@@ -46,12 +51,13 @@ const prizes: PrizeSection = {
     {
       place: "🥈",
       title: "SECOND PLACE",
-      value: `$${PROJECT_AAL_SECOND.value + DIMMER_SECOND.value + MOJOAUTH_LICENSE.value + VIGILANCE_LICENSE.value + FULMINARE_WINNER.value}`,
-      valueAmount: PROJECT_AAL_SECOND.value + DIMMER_SECOND.value + MOJOAUTH_LICENSE.value + VIGILANCE_LICENSE.value + FULMINARE_WINNER.value,
+      value: `$${PROJECT_AAL_SECOND.value + DIMMER_SECOND.value + MOJOAUTH_LICENSE.value + VIGILANCE_LICENSE.value + FULMINARE_WINNER.value + CODECRAFTERS_SECOND.value}+`,
+      valueAmount: PROJECT_AAL_SECOND.value + DIMMER_SECOND.value + MOJOAUTH_LICENSE.value + VIGILANCE_LICENSE.value + FULMINARE_WINNER.value + CODECRAFTERS_SECOND.value,
       winners: 1,
       noCashFootnote: true,
       items: [
         { label: "Second Place Certificate" },
+        { label: `${CODECRAFTERS_SECOND.label} for every member of the winning team`, note: `$${CODECRAFTERS_SECOND.value} worth per team member` },
         { label: `${PROJECT_AAL_SECOND.credits} ProjectAAL credits`, note: `$${PROJECT_AAL_SECOND.value} worth` },
         { label: DIMMER_SECOND.label, note: `$${DIMMER_SECOND.value} worth` },
         { label: MOJOAUTH_LICENSE.label, note: `$${MOJOAUTH_LICENSE.value} worth` },
@@ -63,12 +69,13 @@ const prizes: PrizeSection = {
     {
       place: "🥉",
       title: "THIRD PLACE",
-      value: `$${PROJECT_AAL_THIRD.value + DIMMER_THIRD.value + MOJOAUTH_LICENSE.value + VIGILANCE_LICENSE.value + FULMINARE_WINNER.value}`,
-      valueAmount: PROJECT_AAL_THIRD.value + DIMMER_THIRD.value + MOJOAUTH_LICENSE.value + VIGILANCE_LICENSE.value + FULMINARE_WINNER.value,
+      value: `$${PROJECT_AAL_THIRD.value + DIMMER_THIRD.value + MOJOAUTH_LICENSE.value + VIGILANCE_LICENSE.value + FULMINARE_WINNER.value + CODECRAFTERS_THIRD.value}+`,
+      valueAmount: PROJECT_AAL_THIRD.value + DIMMER_THIRD.value + MOJOAUTH_LICENSE.value + VIGILANCE_LICENSE.value + FULMINARE_WINNER.value + CODECRAFTERS_THIRD.value,
       winners: 1,
       noCashFootnote: true,
       items: [
         { label: "Third Place Certificate" },
+        { label: `${CODECRAFTERS_THIRD.label} for every member of the winning team`, note: `$${CODECRAFTERS_THIRD.value} worth per team member` },
         { label: `${PROJECT_AAL_THIRD.credits} ProjectAAL credits`, note: `$${PROJECT_AAL_THIRD.value} worth` },
         { label: DIMMER_THIRD.label, note: `$${DIMMER_THIRD.value} worth` },
         { label: MOJOAUTH_LICENSE.label, note: `$${MOJOAUTH_LICENSE.value} worth` },
@@ -214,6 +221,14 @@ export const hackathonAccessibility2027: Hackathon = {
   rubricNote: "how submissions will be scored",
   prizes,
   sponsors: [
+    {
+      name: "CodeCrafters",
+      tier: "supporting",
+      contribution: "CodeCrafters: VIP memberships for every member of each winning team: 2 years ($720 per member) for first place, 1 year ($360 per member) for second place, and 6 months ($180 per member) for third place",
+      logo: "/sponsors/CodeCraftersLogoWhite.svg",
+      logoClassName: "!w-64 sm:!w-80",
+      url: "https://codecrafters.io/",
+    },
     {
       name: "Fulminare",
       tier: "supporting",

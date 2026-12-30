@@ -297,7 +297,7 @@ function HackathonPrizes({ hackathon }: { hackathon: Hackathon }) {
   return (
     <PrizesLayout
       totalValue={`$${totalValue.toLocaleString("en-US")}`}
-      totalValueNote="Combined non-cash sponsor prize value"
+      totalValueNote={hackathon.slug === "accessibility-2027" ? "Estimated non-cash sponsor prize value based on 500 participants and one member per winning team for CodeCrafters; every member of each winning team receives the CodeCrafters membership" : "Combined non-cash sponsor prize value"}
       devpostUrl={hackathon.devpostUrl}
       overall={overall}
       category={category}
